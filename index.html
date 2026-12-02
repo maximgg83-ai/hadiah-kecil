@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6e9e3">
+<title>Draft Khusus Ultah Lia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf3ec; --blush:#f3dcd8; --dusty:#e2b4b4; --rose:#c47b8a; --rose-d:#a8596b;
+  --gold:#c9a46a; --ink:#4a3540; --mauve:#7d6470; --card:#fffaf6;
+  --shadow:0 8px 24px rgba(125,80,95,.12);
+  --serif:'Fraunces',Georgia,serif; --sans:'Nunito',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;font-size:16px;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+
+/* Pembuka */
+#intro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:32px 24px;background:radial-gradient(circle at 20% 10%,var(--blush),transparent 55%),radial-gradient(circle at 90% 90%,#f0d3c2,transparent 50%),var(--cream)}
+#intro .small{color:var(--mauve);font-size:1rem}
+#intro h1{font-size:clamp(2.4rem,11vw,3.4rem);margin:14px 0 10px;letter-spacing:-.01em}
+#intro h1 em{font-style:italic;color:var(--rose-d)}
+#intro p.lead{max-width:30ch;color:var(--mauve);margin-bottom:30px}
+.btn{display:inline-block;background:var(--rose);color:#fff;font-weight:700;padding:15px 28px;border-radius:999px;box-shadow:0 8px 20px rgba(196,123,138,.35);transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn:hover{background:var(--rose-d)}
+.btn.ghost{background:transparent;color:var(--rose-d);box-shadow:none;border:2px solid var(--dusty)}
+#main{display:none}
+#main.show{display:block;animation:fade .8s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(251,243,236,.92);backdrop-filter:blur(8px);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;margin-top:calc(-1 * env(safe-area-inset-top,0px));border-bottom:1px solid var(--blush)}
+nav .wrap{display:flex;gap:8px;justify-content:center}
+nav a{color:var(--mauve);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 14px;border-radius:999px}
+nav a:hover{background:var(--blush)}
+
+section{padding:56px 0 8px}
+section h2{font-size:1.7rem;margin-bottom:8px}
+section .sub{color:var(--mauve);margin-bottom:22px}
+
+/* Draft intro */
+.draftbox{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-top:36px;border-left:5px solid var(--dusty)}
+.draftbox p+p{margin-top:10px}
+
+/* Filter */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 18px;border-radius:999px;background:var(--card);border:1.5px solid var(--blush);font-weight:600;color:var(--mauve);box-shadow:0 2px 8px rgba(125,80,95,.06)}
+.chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+
+
+/* Wishlist */
+.grid{display:grid;gap:14px}
+.item{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;text-align:left;width:100%;display:block}
+.item .top{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.item .ico{flex:none;width:52px;height:52px;border-radius:16px;background:var(--blush);display:grid;place-items:center;font-size:1.6rem}
+.item h3{font-size:1.08rem}
+.item .tag{font-size:.82rem;color:var(--mauve)}
+.item .star{display:inline-block;background:var(--gold);color:#fff;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.item .chev{margin-left:auto;color:var(--dusty);transition:transform .25s;font-size:1.2rem}
+.item[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.item .note{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 18px;color:var(--mauve);font-size:.95rem}
+.item[aria-expanded="true"] .note{max-height:220px}
+.item .note div{padding:2px 0 18px;border-top:1px dashed var(--blush);padding-top:12px}
+.item.prio{box-shadow:0 10px 28px rgba(201,164,106,.28);border:1.5px solid var(--gold)}
+.hint{font-size:.88rem;color:var(--mauve);margin-top:16px;text-align:center}
+
+/* Kupon */
+.coupon{position:relative;width:100%;text-align:left;border-radius:20px;padding:20px 20px 20px 26px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;display:block}
+.coupon::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(var(--dusty) 0 10px,transparent 10px 16px)}
+.coupon .cover{display:flex;align-items:center;gap:14px}
+.coupon .cover b{font-family:var(--serif);font-size:1.1rem}
+.coupon .cover span.e{font-size:1.7rem}
+.coupon .tap{font-size:.85rem;color:var(--rose-d);margin-top:4px}
+.coupon .body{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--dusty);color:var(--mauve);font-size:.95rem}
+.coupon.open .body{display:block;animation:fade .5s ease}
+.coupon.open .tap{display:none}
+.coupon.special{background:linear-gradient(135deg,#fff6ee,#f8e3df)}
+.coupon .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.coupon .btn{padding:10px 18px;font-size:.9rem;box-shadow:none}
+.reset{display:block;margin:18px auto 0;color:var(--mauve);font-size:.85rem;text-decoration:underline}
+
+/* Penutup */
+.letter{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:28px 24px}
+.letter p{margin-bottom:14px}
+.letter .sign{font-family:var(--serif);font-style:italic;color:var(--rose-d);font-size:1.15rem;margin:0}
+.plan{margin-top:22px;background:var(--blush);border-radius:18px;padding:18px 20px}
+.plan h3{font-size:1.1rem;margin-bottom:8px}
+.plan ul{padding-left:20px;color:var(--ink)}
+.plan li{margin-bottom:4px}
+footer{text-align:center;color:var(--mauve);font-size:.88rem;padding:40px 20px 48px}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Sheet pilih baju */
+#sheet{position:fixed;inset:0;z-index:40;background:var(--cream);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#sheet.show{display:flex;animation:fade .3s ease both}
+#sheet .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--blush)}
+#sheet .bar h3{font-size:1.1rem;flex:1}
+#sheet .cnt{font-weight:700;color:var(--rose-d);font-size:.9rem}
+#sheet .x{width:36px;height:36px;border-radius:50%;background:var(--blush);font-size:1.1rem}
+#sheet .stores{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none;flex:none}
+#sheet .stores::-webkit-scrollbar{display:none}
+#sheet .scroll{flex:1;overflow-y:auto;padding:8px 14px 16px}
+#sheet .meta{font-size:.85rem;color:var(--mauve);margin:4px 2px 12px}
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:480px){.pg{grid-template-columns:repeat(3,1fr)}}
+.pc{position:relative;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.pc img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;background:var(--blush)}
+.pc img.wide{aspect-ratio:5/4;object-fit:contain;object-position:center;background:#fff}
+.pc img.tall{aspect-ratio:3/4;object-fit:contain;object-position:center;background:#fff}
+.pc img.xtall{aspect-ratio:2/5;object-fit:contain;object-position:center;background:#fff}
+.pc .tier{display:block;font-size:.74rem;color:var(--rose-d);font-weight:600;margin-top:2px}
+.pc .desc{display:block;font-size:.78rem;color:var(--mauve);margin-top:2px;line-height:1.35}
+.pc .inf{padding:8px 12px 10px}
+.pc b{display:block;font-size:.95rem}
+.pc span{font-size:.8rem;color:var(--mauve)}
+.pc .hrt{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,250,246,.92);font-size:1.15rem;box-shadow:0 2px 8px rgba(125,80,95,.2)}
+.pc.on{outline:3px solid var(--rose)}
+.pc .gft{position:absolute;top:52px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,250,246,.92);font-size:1.05rem;box-shadow:0 2px 8px rgba(125,80,95,.2);opacity:.8}
+.pc .gft.on{opacity:1;background:var(--gold)}
+.pc.gift{box-shadow:0 0 0 3px var(--gold)}
+#sheet .foot .btn+.btn{margin-top:8px}
+#sheet .foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--blush);background:var(--cream);text-align:center}
+#sheet .foot .btn{width:100%}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ============ LAYAR PEMBUKA ============ -->
+<header id="intro">
+  <p class="small">Ada yang spesial buat kamu, Lia</p>
+  <h1>Selamat ulang tahun, <em>Lia</em></h1>
+  <p class="lead">Aku bikin satu draft khusus buat kamu. Isinya wishlist, kupon, dan sedikit cerita dari aku.</p>
+  <button class="btn" id="openBtn">Buka kejutannya</button>
+</header>
+
+<!-- ============ ISI UTAMA ============ -->
+<main id="main">
+<nav aria-label="Navigasi"><div class="wrap">
+  <a href="#wishlist">Wishlist</a><a href="#kupon">Kupon</a><a href="#pesan">Pesan</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="draftbox">
+    <h2 style="font-size:1.35rem;margin-bottom:10px">Draft Khusus Ultah Lia (Anti-Ketumpuk)</h2>
+    <p>Kamu kan suka nyimpen barang impian di draft TikTok biar nggak ketumpuk. Nah, ini versi draft-nya dari aku.</p>
+    <p>Tenang, ini bukan daftar yang wajib dibeli semua. Anggap aja arsip rapi: aku jadi tahu selera kamu, kamu juga gampang nyarinya.</p>
+  </div>
+
+  <!-- WISHLIST -->
+  <section id="wishlist">
+    <h2>Katalog Wishlist</h2>
+    <p class="sub">Tap kartunya buat baca catatan kecil dari aku.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+    <div class="grid" id="wishGrid"></div>
+    <p class="hint">🤍 buat daftar belanja sendiri, 🎁 buat minta Tedi beliin (maksimal 2 aja ya).</p>
+  </section>
+
+  <!-- KUPON -->
+  <section id="kupon">
+    <h2>Kupon Kejutan</h2>
+    <p class="sub">Tap buat buka. Yang sudah dibuka tetap kebuka walau halaman di-refresh.</p>
+    <div class="grid" id="couponGrid"></div>
+    <button class="reset" id="resetBtn">Tutup semua kupon lagi</button>
+  </section>
+
+  <!-- PESAN -->
+  <section id="pesan">
+    <h2>Buat kamu, dari sini</h2>
+    <div class="letter">
+      <p>Lia, udah lebih dari setahun kita jalan bareng lewat layar. Belum pernah ketemu, tapi kamu udah jadi orang yang paling aku cari tiap hari.</p>
+      <p>Makasih udah sabar, udah mau cerita hal kecil, dan udah bikin jarak yang jauh ini terasa nggak seberat kelihatannya. Kadang kita sama-sama capek, tapi kita masih di sini.</p>
+      <p>Semoga umur baru kamu isinya lebih banyak hal yang bikin kamu senyum, dan draft TikTok kamu kebeli satu-satu.</p>
+      <p class="sign">Sayang kamu, Tedi</p>
+      <div class="plan">
+        <h3>Rencana ketemu pertama</h3>
+        <ul>
+          <li>Peluk dulu, nanti baru canggung.</li>
+          <li>Makan bareng, kamu yang pilih tempatnya.</li>
+          <li>Foto berdua, akhirnya satu frame.</li>
+          <li>Jalan santai tanpa buru-buru.</li>
+        </ul>
+        <p style="margin-top:10px;font-size:.92rem;color:var(--mauve)">Tanggalnya belum ketemu, tapi ini janji dari aku.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <button class="btn ghost" id="againBtn">Hujan konfeti lagi</button>
+  <p style="margin-top:22px">Dibuat dengan sayang, dari jauh.</p>
+</footer>
+</main>
+
+<div id="sheet" role="dialog" aria-label="Pilih baju">
+  <div class="bar"><h3 id="sheetTitle">Pilih favoritmu</h3><span class="cnt" id="cnt"></span><button class="x" id="sheetX" aria-label="Tutup">✕</button></div>
+  <div class="stores" id="stores"></div>
+  <div class="scroll"><p class="meta" id="smeta"></p><div class="pg" id="pg"></div></div>
+  <div class="foot"><button class="btn" id="sendBtn">Kirim permintaan ke Tedi 🎁</button><button class="btn ghost" id="copyBtn">Simpan daftar favoritku 🤍</button></div>
+</div>
+<div id="toast"></div>
+<script>
+/* =====================================================
+   EDIT DI SINI: data wishlist & kupon
+   cat: Baju | Tas | Sepatu | Makanan
+   prio: true = ditandai "Prioritas"
+   ===================================================== */
+var WA_NUMBER = "6283162177383"; // isi nomor WA kamu, format 628xxxxxxxxxx. Kosongkan kalau tidak pakai tombol kirim WA.
+
+var WISHLIST = [
+  {cat:"Baju", icon:"👗", title:"Rekomendasi Baju", tag:"Pilih 5 favorit", prio:true, picker:"Baju",
+   note:""},
+  {cat:"Baju", icon:"🌙", title:"Rekomendasi Baju Lebaran", tag:"Nabung dulu, pilih 5", picker:"Lebaran",
+   note:""},
+  {cat:"Baju", icon:"🧶", title:"Rekomendasi Sweater", tag:"Pilih 5 favorit", picker:"Sweater",
+   note:""},
+  {cat:"Baju", icon:"🧥", title:"Rekomendasi Cardigan", tag:"Di bawah 50 ribuan", picker:"Cardigan",
+   note:""},
+  {cat:"Celana", icon:"👖", title:"Rekomendasi Celana", tag:"Pilih 5 favorit", prio:true, picker:"Celana",
+   note:""},
+  {cat:"Flatshoes", icon:"👟", title:"Rekomendasi Flatshoes", tag:"Pilih 5 favorit", prio:true, picker:"Sepatu",
+   note:""},
+  {cat:"Makanan", icon:"🥐", title:"Rekomendasi Makanan", tag:"Pilih 5 favorit", prio:true, picker:"Makanan",
+   note:""}
+];
+
+var COUPONS = [
+  {id:"brownies", icon:"🍫", title:"Kupon Brownies Manis-Manis", special:true,
+   body:"Brownies buat Lia, manis-manis kayak orangnya. Klaim kapan aja, tinggal kirim ke aku.", claim:true},
+  {id:"menu", icon:"🍜", title:"Kupon Bebas Pilih Menu Pas Ketemu",
+   body:"Pas kita ketemu pertama kali, kamu yang pilih mau makan apa. Aku ikut, nggak boleh komentar."},
+  {id:"ngambek", icon:"🕊️", title:"Kupon Skip Ngambek 1x",
+   body:"Dipakai saat aku bikin salah kecil. Ngambek-nya dilewatin sekali, tapi aku tetap minta maaf."},
+  {id:"vn", icon:"🎧", title:"Kupon Request Voice Note / Call",
+   body:"Mau dengerin suara aku, cerita, atau dinyanyiin? Tinggal minta, aku siap."}
+];
+
+/* ================= KODE ================= */
+var store = {
+  get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
+
+/* ===== DATA BAJU: [nama, harga dalam ribuan, null = cek di link] ===== */
+var STORES=[
+ {id:"cozy-maroon",name:"Outfit Cozy · Maroon",no:"5269",items:[["Sarah",50],["Adelia",97],["Liora",95],["Berilla",69],["Zella",78],["Bells",70],["Neva",95],["A Wear",69],["Cantiqu",88]]},
+ {id:"cozy-biru",name:"Outfit Cozy · Biru",no:"5270",items:[["Seemoi",68],["Shela",68],["Elvira",83],["Mele.id",95],["Givi",73],["Zani",97],["Gempita",69],["Bigimo",95],["Cantiqu",95]]},
+ {id:"cozy-navy",name:"Outfit Cozy · Navy",no:"5271",items:[["Lily",65],["Hayya",74],["Zella",65],["Numala",99],["Sorina",88],["Dinarsya",74],["Varette",96],["Zanissa",73],["Cantiqu",77]]},
+ {id:"cozy-pink",name:"Outfit Cozy · Pink",no:"5268",items:[["Neva",89],["Cantiqu",88],["Camila",77],["Ocumlasya",97],["Beas",94],["Ravindra",99],["Putri",95],["A Wear",79],["A6",72]]},
+ {id:"cantiqu",name:"Cantiqu",no:"5057",items:[["Meisya",69],["Liora",63],["Noora",67],["Luna",66],["Rayon",92],["Numala",72],["Adline",76],["Nayqila",63],["Sorina",65]]},
+ {id:"awear",name:"A Wear",no:"5058",items:[["Nonea",57],["Echa",56],["Secila",48],["Leure",51],["Janne",53],["Misca",40],["Meena",53],["Nolla",63],["Natalie",63]]},
+ {id:"neva",name:"Neva",no:"5055",items:[["Avril",71],["Nesa",60],["Nola",79],["Fumi",68],["Arash",71],["Malsa",68],["Kimi",63],["Shanin",93],["Deary",99]]},
+ {id:"orimoza",name:"Orimoza",no:"5056",items:[["Callista",46],["Peony",63],["Syilfa",46],["Drapir",52],["Ayra",38],["Ginnie",48],["Zoe",82],["Linera",62],["Rossie",61]]},
+ {id:"gmi",name:"GMI",no:"5075",items:[["Kevila",68],["Frisca",71],["Lauryn",69],["Stevy",70],["Artisa",69],["Melda",68],["Elora",75],["Gisel",71],["Savina",70]]},
+ {id:"bibbi",name:"Bibbi",no:"5073",items:[["Pitta",139],["Kimono",129],["Amelie",128],["Fiord",135],["Florence",138],["Lace",154],["Chloe",143],["Pudding",155],["Vintage",100]]},
+ {id:"biel",name:"Biel The Label",no:"5074",items:[["Yewon",112],["Reyna",112],["Elsa",140],["Kiyomi",170],["Audy",144],["Inara",130],["Hesti",144],["Olivia",140],["Freya",134]]},
+ {id:"welavit",name:"Welavit",no:"5076",items:[["Zoey (merah)",169],["Zoey (biru)",139],["Calla",119],["Polka",149],["Sienna",119],["Esme",139],["Zoei",119],["Auroe",127],["Milly",159]]},
+ {id:"kiyana",name:"Kiyana",no:"251 (@outfit.notes)",items:[["Leivy",31],["Eleanor",null],["Rosela",41],["Desty",63],["Diandra",63],["Veronica",63],["Aira",53],["Naira",53],["Fiora",63]]}
+];
+var SEPATU=[
+ {id:"magdiel",name:"Magdiel",no:"5091",items:[["Megan",79],["Adinda",79],["Careen",63],["Jaena",75],["Elisha",84],["Briel",68],["Elisheva",76],["Hazel",67],["Emyli",84]]},
+ {id:"ashallina",name:"Ashallina",no:"5092",items:[["Jaring",63],["Korean",63],["Mutiara",60],["Kotak",60],["Leopard",63],["Flower",61],["Mules",52],["Coquetta",59],["Satin",60]]},
+ {id:"katakita",name:"Katakita",no:"5093",items:[["Vika",79],["Daisy",79],["Hawa",71],["Rayana",87],["Keira",99],["Eleana",75],["Ruka",79],["Haruka",79],["Mary",59]]},
+ {id:"mounira",name:"Mounira",no:"5094",items:[["Pandora",86],["Fuji",84],["Lembayung",68],["Vania",62],["Olive",76],["Ceisya",81],["Rasya",85],["Shaffa",80],["Thalya",74]]}
+];
+var CELANA=[
+ {id:"yeors",name:"Yeors",no:"5069",items:[["Nari",57],["Cutbray",74],["Meera",67],["Hana",91],["Livi",93],["Kinan",83],["Isha",93],["Sophia",81]]},
+ {id:"yeona",name:"Yeona",no:"5072",items:[["Etta",180],["Oro",190],["Roan",160],["Carra",165],["Zia",165],["Rei",170],["Seine",180],["Vian",210]]},
+ {id:"marveile",name:"Marveile",no:"5071",items:[["Como",189],["Maxy",179],["Roan",179],["Wayn",189],["Orin",169],["Ruka",169],["Ivi",159],["Alby",179]]},
+ {id:"kakakiri",name:"Kakakiri",no:"5070",items:[["Summer",149],["Edith",190],["Cecil",198],["Alicia",209],["Vesper",249],["Julie",259],["Jolie",269],["Loui",299]]}
+];
+var LEBARAN=[
+ {id:"set-kurung",name:"Set Kurung",no:"5442",items:[["Lozy",249],["Tazbiya",201],["Amoira",189]]},
+ {id:"dress",name:"Dress",no:"5443",items:[["Enara",372],["Abinaya",260],["Farlenta",211]]},
+ {id:"tunik",name:"Tunik",no:"5444",items:[["Byfia",199],["Dire",119],["Enara",224]]},
+ {id:"one-set",name:"One Set",no:"5445",items:[["Enara",295],["Hijablabel",202],["Qord",272]]},
+ {id:"abaya",name:"Abaya Outer",no:"5446",items:[["Kanaya",308],["NN",176],["Sabiha",308]]},
+ {id:"cheongsam",name:"Cheongsam",no:"5447",items:[["Extu (polkadot)",180],["Extu (bunga)",180],["Extu (pink)",180]]},
+ {id:"wiwii-1",name:"Wiwii · Day 1",no:"162 (Wiwii Shop)",items:[["Almira navy",267],["Almira maho",267],["Almira v3",254]]},
+ {id:"wiwii-2",name:"Wiwii · Day 2",no:"160 (Wiwii Shop)",items:[["Mocca",218],["Glacy Hitam",218],["Burgundy",218]]},
+ {id:"wiwii-3",name:"Wiwii · Day 3",no:"159 (Wiwii Shop)",items:[["Isyana",348],["Voila",414],["Farasya",367]]},
+ {id:"wiwii-4",name:"Wiwii · Day 4",no:"163 (Wiwii Shop)",items:[["Black",269],["Mahogany",289],["Milo",269]]},
+ {id:"wiwii-5",name:"Wiwii · Day 5",no:"161 (Wiwii Shop)",items:[["Krem buket",204],["Caramel",180],["Hitam pita",180]]},
+ {id:"wiwii-6",name:"Wiwii · Day 6",no:"164 (Wiwii Shop)",items:[["Aiza",198],["Evelyn",254],["Jasmine",178]]},
+ {id:"wiwii-7",name:"Wiwii · Day 7",no:"165 (Wiwii Shop)",items:[["Almera",140],["Aruna",279],["Hanafi",289]]}
+];
+var SWEATER=[
+ {id:"midun",name:"Midun",no:"5126",items:[["Lucia",102],["Leopard",102],["Belva",102],["Lovely",125],["Bear",102],["Balqis",133],["Cellia",118],["Kayla",133],["Giseela",94]]},
+ {id:"bytantisa",name:"Bytantisa",no:"5127",items:[["Star Girl",139],["Choquette",131],["Daisy",101],["Butterfly",113],["Polka (merah)",131],["Dotty (pink)",86],["Ganeva",106],["Dotty (abu)",86],["Polka (hitam)",131]]},
+ {id:"knitella",name:"Knitella",no:"5129",items:[["Lillac",178],["Miruku (pink)",178],["Miruku (hijau)",178],["Red",187],["Blaze (hijau pink)",178],["Blaze (biru)",178],["Walters",196],["Chiara",200],["Blaze (ungu)",178]]},
+ {id:"eft",name:"Enough For Today",no:"5128",items:[["Misty (putih)",108],["Enough",98],["Velve",155],["Aurora",145],["Kuiy",108],["Sightlime",122],["Enought",98],["Never",115],["Misty (hitam)",108]]}
+];
+var H="Salin kode produk di pencarian Shopee";
+var CARDIGAN=[
+ {id:"cardiguns",name:"Cardiguns",no:"",hint:H,ref:"kode Shopee",items:[["ATL-AYH-ESF",40],["CHV-MYZ-UYF",38],["CAD-MSS-CBS",31],["CCR-XHK-GQV",29],["AVS-CWD-BHL",32],["AUG-KUB-GSF",29],["AHN-RQS-SMW",43],["APV-HFF-DEN",43],["BVP-PTR-VEZ",43]]},
+ {id:"trknit",name:"TR Knit",no:"",hint:H,ref:"kode Shopee",items:[["BBZ-VTM-BRS",33],["ALJ-LFC-UUT (pink)",32],["BXL-NNL-EQD",45],["AHB-KYA-CWB",36],["BAT-QYC-MTW (putih)",53],["APA-SNV-SFD",43],["AUZ-QTJ-TCZ",55],["BAT-QYC-MTW (mauve)",53],["ALJ-LFC-UUT (abu)",32]]},
+ {id:"dunkpa",name:"Dunkpa",no:"",hint:H,ref:"kode Shopee",items:[["CEM-UVJ-ECS",31],["BWA-VLJ-MHJ",38],["BNP-AHG-ZUU",32],["BTX-NYS-UML",47],["BXL-WYS-UNA",34],["AXH-LUP-FFC",43],["AGG-VFQ-SVP (pink)",35],["CEM-UVJ-EKZ",35],["AGG-VFQ-SVP (biru)",35]]},
+ {id:"talagobird",name:"Talagobird",no:"",hint:H,ref:"kode Shopee",items:[["ASR-LFX-XRM",45],["BKB-CAK-DYK",44],["ALF-GJS-GSB",41],["AYA-RTW-TJP",45],["BAK-PBW-TKP",40],["AVC-UPV-NZQ",31],["BFN-LWY-FAD",34],["BTQ-DYZ-ZSR",34],["AEX-LPV-PBS",46]]}
+];
+var MAKANAN=[
+ {id:"donafa",name:"Donafa Bakery · Menu",no:"",hint:"Donafa Bakery · harga belum tercantum, tanya ke toko",ref:"Donafa Bakery",items:[
+  ["Bolen Taro",null,"Varian baru, ubi ungu dengan coklat dan keju"],
+  ["Bolen Piscokju",null,"Kulit pastry lembut, isi coklat pisang keju parut"],
+  ["Bolen Full Coklat",null,"Coklat asli, bikin nagih"],
+  ["Bolen Nenas",null,"Isi selai nenas manis, tekstur lembut"],
+  ["Bolen Full Durian",null,"Isi durian asli, aroma khas"],
+  ["Roti Sobek Durian",null,"Isi durian lumer, full topping keju"],
+  ["Roti Sobek Full Coklat",null,"Coklat lumer, topping full meses"],
+  ["Roti Sobek Mix",null,"Durian dan coklat lumer, topping keju meses"],
+  ["Roll Abon Ayam",null,"Roti gulung lembut, gurih"]]},
+ {id:"box",name:"Donafa Bakery · Isi Box",no:"",cls:"",hint:"Pilihan isi box bolen · harga belum tercantum, tanya ke toko",ref:"Donafa Bakery",items:[
+  ["Bolen nenas",null,"Satu box isi nenas"],
+  ["Bolen piscok mix nenas",null,"Campur piscok dan nenas"],
+  ["Bolen piscok",null,"Satu box isi piscok"],
+  ["Bolen piscok mix durian",null,"Campur piscok dan durian"],
+  ["Bolen taro mix piscokju",null,"Campur taro dan piscokju"],
+  ["Bolen durian",null,"Satu box isi durian"]]}
+];
+var CATS={
+ Baju:{stores:STORES,dir:"baju",title:"Pilih baju favoritmu",key:"lia-fav-v1",cls:""},
+ Celana:{stores:CELANA,dir:"celana",title:"Pilih celana favoritmu",key:"lia-fav-celana-v1",cls:"tall"},
+ Sepatu:{stores:SEPATU,dir:"sepatu",title:"Pilih flatshoes favoritmu",key:"lia-fav-sepatu-v1",cls:"wide",label:"flatshoes"},
+ Lebaran:{stores:LEBARAN,dir:"lebaran",title:"Pilih baju lebaranmu",key:"lia-fav-lebaran-v1",cls:"xtall",label:"baju lebaran"},
+ Sweater:{stores:SWEATER,dir:"sweater",title:"Pilih sweater favoritmu",key:"lia-fav-sweater-v1",cls:"wide"},
+ Cardigan:{stores:CARDIGAN,dir:"cardigan",title:"Pilih cardigan favoritmu",key:"lia-fav-cardigan-v1",cls:"wide"},
+ Makanan:{stores:MAKANAN,dir:"makanan",title:"Pilih makanan favoritmu",key:"lia-fav-makanan-v1",cls:"wide",label:"makanan",nullPrice:"tanya harga ke toko"}
+};
+var MAXGIFT=2,GKEY="lia-gift-v1",gifts=[];try{gifts=JSON.parse(store.get(GKEY)||"[]")}catch(e){gifts=[]}
+var MAXFAV=5,curCat="Baju",curStore=STORES[0].id,sheet=document.getElementById("sheet");
+Object.keys(CATS).forEach(function(c){var f=[];try{f=JSON.parse(store.get(CATS[c].key)||"[]")}catch(e){}CATS[c].favs=f});
+function toast(t){var x=document.getElementById("toast");x.textContent=t;x.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("show")},2200)}
+function price(p){return p==null?(CATS[curCat].nullPrice||"cek di link"):"Rp "+p+".000"}
+function tier(p){return p==null?"":p<=100?"":p<=200?"nabung dulu":"mimpi dulu"}
+function storeOf(C,id){return C.stores.filter(function(s){return s.id===id})[0]}
+function renderSheet(){
+  var C=CATS[curCat],favs=C.favs;
+  document.getElementById("sheetTitle").textContent=C.title;
+  var st=document.getElementById("stores");st.innerHTML="";
+  C.stores.forEach(function(s){var b=el("button","chip",s.name);b.setAttribute("aria-pressed",s.id===curStore);
+    b.onclick=function(){curStore=s.id;renderSheet();document.querySelector("#sheet .scroll").scrollTop=0};st.appendChild(b)});
+  var S=storeOf(C,curStore);
+  document.getElementById("smeta").textContent=(S.hint||("Link produk di bio No. "+S.no))+" · 🤍 favorit (beli sendiri) · 🎁 minta Tedi beliin (maks "+MAXGIFT+")";
+  var g=document.getElementById("pg");g.innerHTML="";
+  S.items.forEach(function(it,i){
+    var key=S.id+":"+i,on=favs.indexOf(key)>-1,gk=curCat+"|"+key,gon=gifts.indexOf(gk)>-1,c=el("div","pc"+(on?" on":"")+(gon?" gift":""));
+    c.innerHTML='<img loading="lazy" class="'+(S.cls!=null?S.cls:C.cls)+'" src="img/'+C.dir+'/'+S.id+'-'+i+'.jpg" alt="'+it[0]+'"><button class="hrt" aria-label="Favorit '+it[0]+'">'+(on?"💗":"🤍")+'</button><button class="gft'+(gon?' on':'')+'" aria-label="Minta beliin '+it[0]+'">🎁</button><div class="inf"><b>'+it[0]+'</b><span>'+price(it[1])+'</span><span class="tier">'+tier(it[1])+'</span>'+(it[2]?'<span class="desc">'+it[2]+'</span>':'')+'</div>';
+    c.querySelector(".hrt").onclick=function(){
+      var k=favs.indexOf(key);
+      if(k>-1)favs.splice(k,1);
+      else{if(favs.length>=MAXFAV){toast("Maksimal "+MAXFAV+" ya, lepas satu dulu");return}favs.push(key);burst(14)}
+      store.set(C.key,JSON.stringify(favs));renderSheet()};
+    c.querySelector(".gft").onclick=function(){
+      var k=gifts.indexOf(gk);
+      if(k>-1)gifts.splice(k,1);
+      else{if(gifts.length>=MAXGIFT){toast("Minta beliin maksimal "+MAXGIFT+" ya, lepas satu dulu");return}gifts.push(gk);burst(14)}
+      store.set(GKEY,JSON.stringify(gifts));renderSheet()};
+    g.appendChild(c)});
+  document.getElementById("cnt").textContent="🤍 "+favs.length+"/"+MAXFAV+" · 🎁 "+gifts.length+"/"+MAXGIFT;
+}
+function favText(){var C=CATS[curCat];
+  return C.favs.map(function(k){var p=k.split(":"),S=storeOf(C,p[0]),it=S.items[+p[1]];
+    return "- "+it[0]+" ("+S.name+(S.no?", No. "+S.no:(S.ref?", "+S.ref:""))+") "+(it[1]==null?"":"Rp "+it[1]+".000")}).join("\n")}
+function openSheet(cat){curCat=cat;curStore=CATS[cat].stores[0].id;sheet.classList.add("show");document.body.style.overflow="hidden";renderSheet()}
+function closeSheet(){sheet.classList.remove("show");document.body.style.overflow=""}
+document.getElementById("sheetX").onclick=closeSheet;
+function giftText(){
+  return gifts.map(function(k){var q=k.split("|"),C=CATS[q[0]],p=q[1].split(":"),S=storeOf(C,p[0]),it=S.items[+p[1]];
+    return "- "+it[0]+" ("+S.name+(S.no?", No. "+S.no:(S.ref?", "+S.ref:""))+") "+(it[1]==null?"":"Rp "+it[1]+".000")+" ["+(C.label||q[0].toLowerCase())+"]"}).join("\n")}
+function kirim(msg,okmsg){
+  if(WA_NUMBER)window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+  else if(navigator.share)navigator.share({text:msg}).catch(function(){});
+  else{try{navigator.clipboard.writeText(msg);toast(okmsg)}catch(e){alert(msg)}}
+}
+document.getElementById("sendBtn").onclick=function(){
+  if(!gifts.length){toast("Tap 🎁 dulu di barang yang mau diminta (maks "+MAXGIFT+")");return}
+  kirim("Halo Tedi, aku minta dibeliin ini ya 🎁\n"+giftText(),"Permintaan tersalin, tempel ke chat Tedi");
+};
+document.getElementById("copyBtn").onclick=function(){
+  var C=CATS[curCat];
+  if(!C.favs.length){toast("Tap 🤍 dulu di barang favoritmu");return}
+  var msg="Daftar belanjaku ("+(C.label||curCat.toLowerCase())+"):\n"+favText();
+  if(navigator.share)navigator.share({text:msg}).catch(function(){});
+  else{try{navigator.clipboard.writeText(msg);toast("Daftar tersalin, simpan di catatanmu")}catch(e){alert(msg)}}
+};
+
+/* Wishlist */
+var cats=["Semua","Baju","Celana","Flatshoes","Makanan"], current="Semua";
+var chips=document.getElementById("chips"), grid=document.getElementById("wishGrid");
+cats.forEach(function(c){
+  var b=el("button","chip",c); b.setAttribute("aria-pressed",c===current);
+  b.onclick=function(){current=c;[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)});renderWish()};
+  chips.appendChild(b);
+});
+function renderWish(){
+  grid.innerHTML="";
+  WISHLIST.filter(function(w){return current==="Semua"||w.cat===current}).forEach(function(w){
+    var b=el("button","item");
+    b.setAttribute("aria-expanded","false");
+    b.innerHTML='<div class="top"><div class="ico">'+w.icon+'</div><div><h3>'+w.title+'</h3><div class="tag">'+w.cat+(w.picker||!w.prio?' · '+w.tag:'')+'</div></div><span class="chev">'+(w.picker?'›':'⌄')+'</span></div><div class="note"><div>'+w.note+'</div></div>';
+    b.onclick=w.picker?function(){openSheet(w.picker)}:function(){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")};
+    grid.appendChild(b);
+  });
+}
+renderWish();
+
+/* Kupon */
+var KEY="lia-coupons-v1", opened={};
+try{opened=JSON.parse(store.get(KEY)||"{}")}catch(e){opened={}}
+var cg=document.getElementById("couponGrid");
+function renderCoupons(){
+  cg.innerHTML="";
+  COUPONS.forEach(function(c){
+    var d=el("div","coupon"+(c.special?" special":"")+(opened[c.id]?" open":""));
+    d.setAttribute("role","button"); d.tabIndex=0;
+    var actions="";
+    if(true){actions='<div class="actions"><button class="btn" data-claim>Kirim klaim ke Tedi</button></div>'}
+    d.innerHTML='<div class="cover"><span class="e">'+c.icon+'</span><div><b>'+c.title+'</b><div class="tap">Tap buat buka</div></div></div><div class="body">'+c.body+actions+'</div>';
+    function open(e){
+      if(e&&e.target.closest&&e.target.closest("[data-claim]")){claim(c);return}
+      if(d.classList.contains("open"))return;
+      d.classList.add("open"); opened[c.id]=1; store.set(KEY,JSON.stringify(opened)); burst(40);
+    }
+    d.onclick=open;
+    d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+    cg.appendChild(d);
+  });
+}
+function claim(c){
+  var msg="Halo Tedi, aku mau klaim "+c.title+" "+c.icon;
+  if(WA_NUMBER){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+  else if(navigator.share){navigator.share({text:msg}).catch(function(){})}
+  else{alert("Screenshot kupon ini lalu kirim ke Tedi ya.")}
+}
+renderCoupons();
+document.getElementById("resetBtn").onclick=function(){opened={};store.set(KEY,"{}");renderCoupons()};
+
+/* Konfeti lembut pink & emas */
+var cv=document.getElementById("confetti"),ctx=cv.getContext("2d"),parts=[],raf=null;
+var COLORS=["#e2b4b4","#c47b8a","#f3dcd8","#c9a46a","#e8cfa0","#d99aa6"];
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size(); addEventListener("resize",size);
+function burst(n){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-10-Math.random()*cv.height*.3,
+    w:6+Math.random()*6,h:8+Math.random()*8,vx:(Math.random()-.5)*1.4,vy:1.2+Math.random()*2.2,
+    r:Math.random()*6,vr:(Math.random()-.5)*.15,c:COLORS[Math.random()*COLORS.length|0],round:Math.random()<.35});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.y<cv.height+20});
+  parts.forEach(function(p){
+    p.x+=p.vx+Math.sin(p.y/40)*.5;p.y+=p.vy;p.r+=p.vr;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.globalAlpha=.85;
+    if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2,0,7);ctx.fill()}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  });
+  raf=parts.length?requestAnimationFrame(tick):null;
+  if(!parts.length)ctx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* Buka kejutan */
+var intro=document.getElementById("intro"),main=document.getElementById("main");
+document.getElementById("openBtn").onclick=function(){
+  intro.style.display="none"; main.classList.add("show"); scrollTo(0,0); burst(90);
+};
+document.getElementById("againBtn").onclick=function(){burst(80)};
+</script>
+</body>
+</html>
